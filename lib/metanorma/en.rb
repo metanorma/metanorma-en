@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+require "metanorma/iso"
+
+module Metanorma
+  module En
+    autoload :VERSION, "metanorma/en/version"
+    autoload :Processor, "metanorma/en/processor"
+    autoload :Converter, "metanorma/en/converter"
+    autoload :Cleanup, "metanorma/en/cleanup"
+    autoload :Document, "metanorma/en/document"
+    autoload :Html, "metanorma/en/html"
+    autoload :Pdf, "metanorma/en/pdf"
+
+    # Resolve the autoloads that carry the load-time registrations —
+    # the Asciidoctor backend, the document model and the metanorma-core
+    # flavor entry — so requiring this file registers the flavour.
+    def self.register!
+      [Processor, Converter, Cleanup, Document].each(&:name)
+    end
+  end
+end
+
+Metanorma::En.register!
