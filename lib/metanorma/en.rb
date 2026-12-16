@@ -8,6 +8,7 @@ module Metanorma
     autoload :Processor, "metanorma/en/processor"
     autoload :Converter, "metanorma/en/converter"
     autoload :Cleanup, "metanorma/en/cleanup"
+    autoload :Validate, "metanorma/en/validate"
     autoload :Document, "metanorma/en/document"
     autoload :Html, "metanorma/en/html"
     autoload :Pdf, "metanorma/en/pdf"
@@ -16,7 +17,7 @@ module Metanorma
     # the Asciidoctor backend, the document model and the metanorma-core
     # flavor entry — so requiring this file registers the flavour.
     def self.register!
-      [Processor, Converter, Cleanup, Document].each(&:name)
+      [Processor, Converter, Cleanup, Validate, Document].each(&:name)
     end
   end
 end
