@@ -14,6 +14,19 @@ module Metanorma
       autoload :FrontId, "metanorma/en/front_id"
 
       include FrontId
+
+      # The CEN/CENELEC agency is the publisher and copyright holder of the
+      # EN document (the same agency the designation belongs to).
+      def default_publisher
+        @en_agency || "CEN"
+      end
+
+      def org_abbrev
+        super.merge(
+          "European Committee for Standardization" => "CEN",
+          "European Committee for Electrotechnical Standardization" => "CENELEC",
+        )
+      end
     end
   end
 end
