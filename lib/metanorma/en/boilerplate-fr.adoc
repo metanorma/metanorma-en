@@ -1,0 +1,9 @@
+== copyright-statement
+=== {blank}
+
+© {{ docyear }} CEN Tous droits d'exploitation sous quelque forme et de quelque manière que ce soit réservés dans le monde entier aux membres nationaux du CEN.
+
+== feedback-statement
+=== {blank}
+
+Toute question relative à ce document doit être adressée à l'organisme national de normalisation de l'utilisateur. La liste complète de ces organismes est disponible sur le site web du CEN-CENELEC.

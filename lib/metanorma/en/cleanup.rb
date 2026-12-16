@@ -10,6 +10,17 @@ module Metanorma
     # annexes (Annex ZA / ZZ) follow the embedded ISO/IEC text
     # (metanorma/metanorma-en#3).
     class Cleanup < Iso::Cleanup
+      # The CEN/CENELEC boilerplate in the official languages: English,
+      # French and German.
+      def boilerplate_file(_xmldoc)
+        file = case @lang
+               when "fr" then "boilerplate-fr.adoc"
+               when "de" then "boilerplate-de.adoc"
+               else "boilerplate.adoc"
+               end
+        File.join(@libdir, file)
+      end
+
       def cleanup(xmldoc)
         super
         xmldoc
