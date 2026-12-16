@@ -1,0 +1,40 @@
+# frozen_string_literal: true
+
+module Metanorma
+  module En
+    class Converter < Iso::Converter
+      # The EN designation in the bibliographic data: the Pubid::CenCenelec
+      # identifier, typed by the issuing agency (CEN / CENELEC), and its URN.
+      module FrontId
+        def metadata_id_primary_type(node)
+          Designation.agency(node)
+        end
+
+        def metadata_id_nonprimary(_node, _xml); end
+
+        def metadata_id(node, xml)
+          return super unless node.attr("docidentifier")
+
+          identifier = Designation.resolve(node) or return super
+
+          en_id_out(xml, identifier, node)
+        end
+
+        def metadata_id_primary(node, xml)
+          identifier = Designation.resolve(node)
+          identifier and return en_id_out(xml, identifier, node)
+
+          node.attr("docfile") or return super
+
+          nil
+        end
+
+        def en_id_out(xml, identifier, node)
+          add_noko_elem(xml, "docidentifier", identifier.to_s,
+                        type: Designation.agency(node), primary: "true")
+          add_noko_elem(xml, "docidentifier", identifier.to_urn, type: "URN")
+        end
+      end
+    end
+  end
+end

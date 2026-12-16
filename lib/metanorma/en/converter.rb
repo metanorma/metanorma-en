@@ -10,6 +10,10 @@ module Metanorma
     # notice and the EN annexes — metanorma/metanorma-en#2, #3).
     class Converter < Iso::Converter
       register_for "en"
+
+      autoload :FrontId, "metanorma/en/front_id"
+
+      include FrontId
     end
   end
 end
