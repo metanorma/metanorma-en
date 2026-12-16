@@ -7,6 +7,7 @@ module Metanorma
     autoload :VERSION, "metanorma/en/version"
     autoload :Processor, "metanorma/en/processor"
     autoload :Converter, "metanorma/en/converter"
+    autoload :Designation, "metanorma/en/designation"
     autoload :Cleanup, "metanorma/en/cleanup"
     autoload :Validate, "metanorma/en/validate"
     autoload :Document, "metanorma/en/document"

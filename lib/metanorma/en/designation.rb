@@ -1,0 +1,84 @@
+# frozen_string_literal: true
+
+require "pubid"
+
+module Metanorma
+  module En
+    # Resolution of the EN designation (a Pubid::CenCenelec identifier) —
+    # the CEN/CENELEC European Standard and its deliverable families.
+    #
+    # Precedence: +:docidentifier:+ verbatim, the EN/CEN/CENELEC entry of
+    # +:docidentifier-additional:+, then the designation composed from the
+    # agency, the document type and +:docnumber:+/+:copyright-year:+.
+    module Designation
+      module_function
+
+      # @param node [Asciidoctor::Document]
+      # @return [Pubid::CenCenelec::Identifier, nil]
+      def resolve(node)
+        string = designation_string(node) or return nil
+        parse(string)
+      end
+
+      def designation_string(node)
+        node.attr("docidentifier")&.strip or
+          additional_string(node.attr("docidentifier-additional")) or
+          composed_string(node)
+      end
+
+      def additional_string(additional)
+        additional&.split(",")&.map(&:strip)&.each do |entry|
+          type, value = entry.split(":", 2)
+          %w(EN CEN CENELEC).include?(type&.strip) && value and
+            return value.strip
+        end
+        nil
+      end
+
+      def composed_string(node)
+        prefix = designation_prefix(node) or return nil
+        number = node.attr("docnumber") or return nil
+        year = node.attr("copyright-year") ||
+          node.attr("revdate")&.slice(0, 4)
+        s = +"#{prefix} #{number}"
+        s << ":#{year}" if year
+        s
+      end
+
+      def designation_prefix(node)
+        agency = agency(node)
+        case node.attr("doctype").to_s
+        when "european-workshop-agreement" then "CWA"
+        when "technical-specification"
+          agency == "CENELEC" ? "CLC/TS" : "CEN/TS"
+        when "technical-report"
+          agency == "CENELEC" ? "CLC/TR" : "CEN/TR"
+        else "EN"
+        end
+      end
+
+      # The issuing body: +:en-agency:+ (CEN | CENELEC), inferred from the
+      # designation when declared (EN IEC → CENELEC, EN ISO → CEN);
+      # CEN otherwise.
+      def agency(node)
+        explicit = node.attr("en-agency")
+        explicit && !explicit.strip.empty? and return explicit.strip.upcase
+
+        id = node.attr("docidentifier")&.strip.to_s
+        id.start_with?("EN IEC") || id.start_with?("CLC") and
+          return "CENELEC"
+        "CEN"
+      end
+
+      def parse(string)
+        Pubid::CenCenelec::Identifier.parse(string)
+      rescue Pubid::Errors::ParseError, ArgumentError
+        nil
+      end
+
+      def undated(designation)
+        parse(designation.to_s.gsub(/:\d{4}/, ""))
+      end
+    end
+  end
+end
