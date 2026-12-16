@@ -1,0 +1,9 @@
+== copyright-statement
+=== {blank}
+
+© {{ docyear }} CEN Alle Rechte der Verwertung, gleich in welcher Form und in welchem Verfahren, sind weltweit den nationalen Mitgliedern von CEN vorbehalten.
+
+== feedback-statement
+=== {blank}
+
+Jegliche Rückmeldungen und Fragen zu diesem Dokument sind an die nationale Normungsorganisation des Nutzers zu richten. Eine vollständige Liste dieser Organisationen findet sich auf der Website von CEN-CENELEC.
