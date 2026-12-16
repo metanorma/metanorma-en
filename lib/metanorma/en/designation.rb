@@ -22,8 +22,20 @@ module Metanorma
 
       def designation_string(node)
         node.attr("docidentifier")&.strip or
-          additional_string(node.attr("docidentifier-additional")) or
+          with_year(additional_string(node.attr("docidentifier-additional")),
+                    node) or
           composed_string(node)
+      end
+
+      # The +:docidentifier-additional:+ template carries no year
+      # ("EN:EN ISO {docnumber}"); complete it from the document year.
+      def with_year(string, node)
+        string or return nil
+        return string if /:\d{4}\b/.match?(string)
+
+        year = node.attr("copyright-year") ||
+          node.attr("revdate")&.slice(0, 4)
+        year ? "#{string}:#{year}" : string
       end
 
       def additional_string(additional)
