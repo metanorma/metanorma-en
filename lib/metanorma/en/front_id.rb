@@ -7,7 +7,7 @@ module Metanorma
       # identifier, typed by the issuing agency (CEN / CENELEC), and its URN.
       module FrontId
         def metadata_id_primary_type(node)
-          Designation.agency(node)
+          @en_agency = Designation.agency(node)
         end
 
         def metadata_id_nonprimary(_node, _xml); end
@@ -17,12 +17,16 @@ module Metanorma
 
           identifier = Designation.resolve(node) or return super
 
+          @en_agency ||= Designation.agency(node)
           en_id_out(xml, identifier, node)
         end
 
         def metadata_id_primary(node, xml)
           identifier = Designation.resolve(node)
-          identifier and return en_id_out(xml, identifier, node)
+          if identifier
+            @en_agency ||= Designation.agency(node)
+            return en_id_out(xml, identifier, node)
+          end
 
           node.attr("docfile") or return super
 
