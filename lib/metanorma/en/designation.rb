@@ -53,7 +53,15 @@ module Metanorma
           agency == "CENELEC" ? "CLC/TS" : "CEN/TS"
         when "technical-report"
           agency == "CENELEC" ? "CLC/TR" : "CEN/TR"
-        else "EN"
+        else draft_prefix(node) || "EN"
+        end
+      end
+
+      # Enquiry (prEN) and formal-vote (FprEN) drafts: the CEN stages 40/50.
+      def draft_prefix(node)
+        case node.attr("docstage").to_s
+        when "40" then "prEN"
+        when "50" then "FprEN"
         end
       end
 
