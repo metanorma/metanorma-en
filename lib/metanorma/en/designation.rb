@@ -65,8 +65,16 @@ module Metanorma
           agency == "CENELEC" ? "CLC/TS" : "CEN/TS"
         when "technical-report"
           agency == "CENELEC" ? "CLC/TR" : "CEN/TR"
+        when "guide" then guide_prefix(node)
         else draft_prefix(node) || "EN"
         end
+      end
+
+      # CEN/CENELEC Guides: +CEN Guide …+ for a CEN guide (declared
+      # +:en-agency: CEN+), the joint +CEN-CENELEC Guide …+ otherwise.
+      def guide_prefix(node)
+        explicit = node.attr("en-agency")&.strip&.upcase
+        explicit == "CEN" ? "CEN Guide" : "CEN-CENELEC Guide"
       end
 
       # Enquiry (prEN) and formal-vote (FprEN) drafts: the CEN stages 40/50.
@@ -93,7 +101,24 @@ module Metanorma
       def parse(string)
         Pubid::CenCenelec::Identifier.parse(string)
       rescue Pubid::Errors::ParseError, ArgumentError
+        # CEN-CENELEC joint guides print with the dash (CEN-CENELEC
+        # Guide 5); Pubid's grammar knows the joint publisher as
+        # CEN/CLC.
+        joint = string.sub(/\ACEN-CENELEC\b/, "CEN/CLC")
+        if joint != string
+          begin
+            return Pubid::CenCenelec::Identifier.parse(joint)
+          rescue Pubid::Errors::ParseError, ArgumentError
+            return nil
+          end
+        end
         nil
+      end
+
+      # The printed designation: the parsed identifier, with the
+      # CEN-CENELEC joint guide restored to its printed dash form.
+      def display(identifier)
+        identifier.to_s.sub(/\ACEN\/CLC Guide\b/, "CEN-CENELEC Guide")
       end
 
       def undated(designation)

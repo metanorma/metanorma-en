@@ -11,6 +11,9 @@ module Metanorma
     autoload :Cleanup, "metanorma/en/cleanup"
     autoload :Validate, "metanorma/en/validate"
     autoload :Document, "metanorma/en/document"
+    autoload :Strings, "metanorma/en/strings"
+    autoload :PrefaceOrder, "metanorma/en/preface_order"
+    autoload :Output, "metanorma/en/output"
     autoload :Html, "metanorma/en/html"
     autoload :Pdf, "metanorma/en/pdf"
 

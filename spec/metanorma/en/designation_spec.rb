@@ -48,4 +48,56 @@ RSpec.describe Metanorma::En::Designation do
                                         "copyright-year" => "2026")).to_s)
       .to eq("EN ISO 14001:2026")
   end
+
+  describe "the CEN/CENELEC deliverable families" do
+    {
+      { "doctype" => "european-workshop-agreement", "docnumber" => "18186",
+        "copyright-year" => "2025" } => "CWA 18186:2025",
+      { "doctype" => "technical-specification", "docnumber" => "14541",
+        "copyright-year" => "2013" } => "CEN/TS 14541:2013",
+      { "doctype" => "technical-specification", "docnumber" => "50131-2-8",
+        "copyright-year" => "2012", "en-agency" => "CENELEC" } =>
+        "CLC/TS 50131-2-8:2012",
+      { "doctype" => "technical-report", "docnumber" => "50572",
+        "copyright-year" => "2015" } => "CEN/TR 50572:2015",
+      { "doctype" => "technical-report", "docnumber" => "50501-2",
+        "copyright-year" => "2012", "en-agency" => "CENELEC" } =>
+        "CLC/TR 50501-2:2012",
+    }.each do |attrs, designation|
+      it "composes #{designation} from #{attrs['doctype']}" do
+        expect(described_class.resolve(node(attrs)).to_s).to eq(designation)
+      end
+    end
+
+    it "composes and prints the Guides" do
+      joint = described_class.resolve(
+        node("doctype" => "guide", "docnumber" => "5",
+             "copyright-year" => "2014"),
+      )
+      expect(joint).not_to be_nil
+      expect(described_class.display(joint)).to eq("CEN-CENELEC Guide 5:2014")
+
+      cen = described_class.resolve(
+        node("doctype" => "guide", "docnumber" => "15",
+             "copyright-year" => "2016", "en-agency" => "CEN"),
+      )
+      expect(cen.to_s).to eq("CEN Guide 15:2016")
+    end
+
+    it "parses the CEN/TS, CLC/TS, CEN/TR and CLC/TR designations" do
+      ["CEN/TS 14541:2013", "CLC/TS 50131-2-8:2012",
+       "CEN/TR 50572:2015", "CLC/TR 50501-2:2012",
+       "CEN/CLC Guide 5", "CEN Guide 15"].each do |s|
+        d = described_class.parse(s)
+        expect(d).not_to be_nil
+        expect(d.to_s).to eq(s)
+      end
+    end
+
+    it "accepts the CEN-CENELEC Guide dash spelling" do
+      d = described_class.parse("CEN-CENELEC Guide 5")
+      expect(d).not_to be_nil
+      expect(described_class.display(d)).to eq("CEN-CENELEC Guide 5")
+    end
+  end
 end

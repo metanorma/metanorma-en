@@ -27,3 +27,13 @@ Metanorma::Core::Flavors.register(Metanorma::Core::Flavor.new(
                                     },
                                     html_engine: :document,
                                   ))
+
+# The flavour's HTML theme (themes/en/theme.yaml), registered with the
+# metanorma-document theme system; the EN renderer resolves the theme by
+# flavor name.
+begin
+  require "metanorma/html"
+  Metanorma::Html::Theme.register_themes_dir(File.expand_path("themes", __dir__))
+rescue LoadError
+  # metanorma-document unavailable; the theme stays inert
+end
