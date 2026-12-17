@@ -12,6 +12,15 @@ module Metanorma
 
         def metadata_id_nonprimary(_node, _xml); end
 
+        # The EN entry of +:docidentifier-additional:+ names the primary
+        # designation already: drop the duplicate the generic path writes.
+        def metadata_other_id(node, xml)
+          super
+          xml.parent.xpath("./docidentifier[@type = 'EN' or " \
+                           "@type = 'CEN' or @type = 'CENELEC']" \
+                           "[not(@primary)]").each(&:remove)
+        end
+
         def metadata_id(node, xml)
           return super unless node.attr("docidentifier")
 
@@ -34,7 +43,7 @@ module Metanorma
         end
 
         def en_id_out(xml, identifier, node)
-          add_noko_elem(xml, "docidentifier", identifier.to_s,
+          add_noko_elem(xml, "docidentifier", Designation.display(identifier),
                         type: Designation.agency(node), primary: "true")
           add_noko_elem(xml, "docidentifier", identifier.to_urn, type: "URN")
         end

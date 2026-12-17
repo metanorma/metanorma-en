@@ -1,0 +1,43 @@
+# Official CEN / CENELEC HTML theme for EN documents: the trilingual
+# cover (EUROPEAN STANDARD / NORME EUROPÉENNE / EUROPÄISCHE NORM),
+# the CEN/CENELEC blue palette and the agency exploitation wording.
+extends: iso
+
+# CEN / CENELEC blue
+primary: "#003399"
+accent: "#004494"
+accent_deep: "#002266"
+gradient: "linear-gradient(135deg, #002266 0%, #003399 100%)"
+primary_light: "#EAF0FA"
+accent_light: "#EAF0FA"
+primary_dark: "#002266"
+
+# Reader chrome and cover
+header_background: "linear-gradient(135deg, #002266 0%, #003399 100%)"
+cover_background: "#FFFFFF"
+cover_after_bg: "display: none"
+progress_bar_color: "#003399"
+footer_border_color: "#003399"
+cover_separator_color: "#D8E0EA"
+
+# Publisher identity: the two issuing bodies of the EN documents
+publishers:
+  - "CEN"
+  - "CENELEC"
+publisher_name: "CEN-CENELEC"
+logos:
+  - publisher: CEN
+    use: cover
+    style: color-light
+    file: cen-logo.svg
+  - publisher: CENELEC
+    use: cover
+    style: color-light
+    file: cenelec-logo.svg
+logo_slots:
+  - slot: cover
+    use: cover
+    style: color-light
+  - slot: header
+    use: cover
+    style: color-light

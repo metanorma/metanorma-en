@@ -1,0 +1,9 @@
+== copyright-statement
+=== {blank}
+
+© {{ docyear }} CENELEC All rights of exploitation in any form and by any means reserved worldwide for CENELEC Members.
+
+== feedback-statement
+=== {blank}
+
+Any feedback and questions on this document should be directed to the users' national standards body. A complete listing of these bodies can be found on the CEN-CENELEC website.

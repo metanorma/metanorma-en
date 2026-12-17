@@ -1,0 +1,75 @@
+{% comment %}
+The CEN/CENELEC trilingual cover page (EN 18220:2026-style): the three
+official language headings (EUROPEAN STANDARD / NORME EUROPÉENNE /
+EUROPÄISCHE NORM) beside the designation and its date, the ICS, the
+document-language version line, the title in English with the French and
+German titles in two columns, and the agency's management centre,
+exploitation notice and reference number.
+{% endcomment %}
+<div class="title-section en-cover">
+  <div class="en-cover-sheet">
+    <table class="en-cover-heading">
+      <tr>
+        <td class="en-cover-headings">
+          <div class="en-cover-heading">EUROPEAN STANDARD</div>
+          <div class="en-cover-heading">NORME EUROPÉENNE</div>
+          <div class="en-cover-heading">EUROPÄISCHE NORM</div>
+        </td>
+        <td class="en-cover-designation-block">
+          {% if stage %}<div class="en-cover-stage">{{ stage | escape }}</div>{% endif %}
+          {% if designation %}<div class="en-cover-designation">{{ designation | escape }}</div>{% endif %}
+          {% if cover_date %}<div class="en-cover-date">{{ cover_date | escape }}</div>{% endif %}
+        </td>
+      </tr>
+    </table>
+    <div class="en-cover-rule"></div>
+
+    <div class="en-cover-meta">
+      {% if ics %}<span class="en-cover-ics"><strong>ICS</strong> {{ ics | escape }}</span>{% endif %}
+      {% if doctype %}<span class="en-cover-doctype">{{ doctype | escape }}</span>{% endif %}
+    </div>
+
+    {% if cover_version %}
+    <div class="en-cover-version">{{ cover_version | escape }}</div>
+    {% endif %}
+
+    <div class="en-cover-titles">
+      {% if title_en %}
+      <div class="cover-title en-cover-title-main">{{ title_en | escape }}</div>
+      {% endif %}
+      <table class="en-cover-title-columns">
+        <tr>
+          <td>
+            {% if title_fr %}
+            <div class="en-cover-title-secondary">{{ title_fr | escape }}</div>
+            {% endif %}
+          </td>
+          <td>
+            {% if title_de %}
+            <div class="en-cover-title-secondary">{{ title_de | escape }}</div>
+            {% endif %}
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="en-cover-agency">
+      {% if publisher_logos.size > 0 %}
+      <div class="en-cover-logos">
+        {% for logo in publisher_logos %}
+        {{ logo }}
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="en-cover-agency-name">{{ agency_name | escape }}</div>
+      {% if management_centre %}
+      <div class="en-cover-management-centre">{{ management_centre | escape }}</div>
+      {% endif %}
+      <div class="en-cover-agency-footer">
+        {% if copyright %}<span class="en-cover-copyright">{{ copyright | escape }}</span>{% endif %}
+        {% if ref_no %}<span class="en-cover-ref">{{ ref_no | escape }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+<hr class="cover-separator" />

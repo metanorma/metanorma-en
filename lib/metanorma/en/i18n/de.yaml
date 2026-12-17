@@ -1,0 +1,157 @@
+# Deutsche Lokalisierung des EN-Flavours (CEN/CENELEC).
+#
+# Deutsch ist eine der drei offiziellen Sprachen von CEN und CENELEC
+# (CEN-CENELEC Internal Regulations Part 2 §8.1.1). Das Wörterbuch
+# ergänzt das deutsche ISO-Paket (metanorma-iso i18n-de.yaml) über
+# Metanorma::En::Output::I18n.
+
+# --- Europäische Vorwortebene ---
+european_foreword: Europäisches Vorwort
+endorsement_notice: Anerkennungsvermerk
+endorsement: Anerkennung
+european_annex: Europäischer Anhang
+annex: Anhang
+foreword: Vorwort
+introduction: Einleitung
+abstract: Kurzfassung
+acknowledgements: Danksagung
+executivesummary: Zusammenfassung für Entscheidungsträger
+
+# --- CEN/CENELEC-Dokumentarten ---
+doctype_dict:
+  european-standard: Europäische Norm
+  european-workshop-agreement: CEN-Workshop-Vereinbarung
+  technical-specification: Technische Spezifikation
+  technical-report: Technischer Bericht
+  guide: Leitfaden
+  amendment: Änderung
+  technical-corrigendum: Technische Korrektur
+  international-standard: Internationale Norm
+  international-workshop-agreement: Internationale Workshop-Vereinbarung
+  publicly-available-specification: Öffentlich verfügbare Spezifikation
+  standard: Norm
+  directive: Richtlinie
+  committee-document: Komiteedokument
+  recommendation: ISO-Empfehlung
+doctype:
+  european-standard: Europäische Norm
+  european-workshop-agreement: CEN-Workshop-Vereinbarung
+  technical-specification: Technische Spezifikation
+  technical-report: Technischer Bericht
+  guide: Leitfaden
+  amendment: Änderung
+  technical-corrigendum: Technische Korrektur
+  international-standard: Internationale Norm
+  international-workshop-agreement: Internationale Workshop-Vereinbarung
+  publicly-available-specification: Öffentlich verfügbare Spezifikation
+  standard: Norm
+  directive: Richtlinie
+  committee-document: Komiteedokument
+  recommendation: ISO-Empfehlung
+
+# --- Titelseite und Beschriftungen ---
+cover_version: Deutsche Fassung
+cover_management_centre: "CEN-CENELEC-Geschäftsstelle: Rue de la Science 23, B-1040 Brüssel"
+copyright_cen: "© %{year} CEN Alle Rechte der Verwertung, gleich in welcher Form und in welchem Verfahren, sind weltweit den nationalen Mitgliedern von CEN vorbehalten."
+copyright_cenelec: "© %{year} CENELEC Alle Rechte der Verwertung, gleich in welcher Form und in welchem Verfahren, sind weltweit den Mitgliedern von CENELEC vorbehalten."
+table_of_contents: Inhalt
+date: Datum
+secretariat: Sekretariat
+edition: Ausgabe
+figures: Bilder
+tables: Tabellen
+footnotes: Fußnoten
+published: Veröffentlicht
+document_subtype: Dokumentenart
+adopted_from: Übernommen aus
+no_entries: Keine Einträge
+skip_to_content: Zum Inhalt springen
+close_menu: Menü schließen
+open_table_of_contents: Inhaltsverzeichnis öffnen
+back_to_top: Nach oben
+read_time: "{{ minutes }} Min. Lesezeit"
+
+# --- Beschriftungen der HTML-Oberfläche ---
+html_ui:
+  skip_to_content: Zum Inhalt springen
+  close_menu: Menü schließen
+  open_table_of_contents: Inhaltsverzeichnis öffnen
+  back_to_top: Nach oben
+  figures: Bilder
+  tables: Tabellen
+  footnotes: Fußnoten
+  no_entries: Keine Einträge
+  read_time: "{{ minutes }} Min. Lesezeit"
+  document_subtype: Dokumentenart
+  adopted_from: Übernommen aus
+  search: Suchen
+  search_document: Dokument durchsuchen
+  settings: Einstellungen
+  reader_settings: Leseeinstellungen
+  smaller: Kleiner
+  smaller_text: Kleinerer Text
+  decrease_font_size: Schriftgröße verringern
+  larger: Größer
+  larger_text: Größerer Text
+  increase_font_size: Schriftgröße vergrößern
+  serif: Serif
+  toggle_serif: Serifenschrift umschalten
+  theme: Thema
+  cycle_theme: Thema wechseln
+  reading: Lesen
+  reading_mode: Lesemodus
+  reader_mode_banner: Lesemodus — drücken
+  reader_mode_or_click: oder klicken
+  exit: Beenden
+  glossary: Glossar
+  filter_terms: Begriffe filtern...
+  close: Schließen
+  shortcuts: Tastenkürzel
+  keyboard_shortcuts: Tastaturkürzel
+  shortcuts_title: Tastaturkürzel
+  generated_by: Erstellt von
+  search_ellipsis: Suchen…
+  previous_match: Vorheriger Treffer
+  previous_shortcut: Zurück (Umschalt+Eingabe)
+  next_match: Nächster Treffer
+  next_shortcut: Weiter (Eingabe)
+  close_search: Suche schließen
+  close_shortcut: Schließen (Esc)
+  no_matches: Keine Treffer
+  source_format: Quellformat
+  copy: Kopieren
+  copied: Kopiert!
+  toggle_subsections: Unterabschnitte ein-/ausblenden
+  next_section: Nächster Abschnitt
+  previous_section: Vorheriger Abschnitt
+  scroll_to_top: Nach oben scrollen
+  scroll_to_bottom: Nach unten scrollen
+  toggle_toc_mobile: Inhaltsverzeichnis ein-/ausblenden (mobil)
+  cycle_theme_detail: Thema wechseln (hell/sepia/dunkel/OLED)
+  close_panel: Bereich schließen
+  this_help: Diese Hilfe
+  ui_language: Sprache
+  language_en: English
+  language_fr: Français
+  language_de: Deutsch
+
+# --- isodoc-Grundschlüssel (Ergänzung zum deutschen ISO-Paket) ---
+scope: Anwendungsbereich
+symbolsabbrev: Symbole und abgekürzte Begriffe
+abbrev: Abgekürzte Begriffe
+symbols: Symbole
+termsdef: Begriffe
+termsdefsymbolsabbrev: Begriffe, Definitionen, Symbole und abgekürzte Begriffe
+termsdefsymbols: Begriffe, Definitionen und Symbole
+termsdefabbrev: Begriffe, Definitionen und abgekürzte Begriffe
+normref: Normative Verweisungen
+bibliography: Literaturhinweise
+index: Stichwortverzeichnis
+note: ANMERKUNG
+example: BEISPIEL
+key: Legende
+figure: Bild
+table: Tabelle
+formula: Formel
+where: wobei
+draft_label: Entwurf

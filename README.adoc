@@ -14,20 +14,32 @@ carries its own furniture around the ISO/IEC text it adopts:
 
 * Flavour `:en` on the new architecture (no `lib/isodoc`): document model,
   converter/cleanup, presentation XML, HTML, PDF and DOCX.
-* CEN and CENELEC: the issuing body is declared on the document (default
-  inferred from the designation — `EN ISO` → CEN, `EN IEC` → CENELEC).
-* `:doctype: european-standard`; the European Standard cover
-  (`EUROPEAN STANDARD / NORME EUROPÉENNE / EUROPÄISCHE NORM` + designation).
+* CEN and CENELEC: the issuing body is declared on the document
+  (`:en-agency: CEN | CENELEC`; default inferred from the designation —
+  `EN ISO` → CEN, `EN IEC` / `CLC` → CENELEC, `EN` → CEN). The agency sets
+  the publisher, the copyright holder and the exploitation notice
+  (`© 2026 CEN All rights of exploitation … for CEN national Members.` /
+  the CENELEC counterpart).
+* Deliverable families (`:doctype:`): `european-standard` (EN, prEN,
+  FprEN), `european-workshop-agreement` (CWA), `technical-specification`
+  (CEN/TS, CLC/TS), `technical-report` (CEN/TR, CLC/TR), `guide`
+  (CEN Guide, CEN-CENELEC Guide). The designation is resolved as a
+  `Pubid::CenCenelec` identifier.
+* Official languages (`:language:`): English, French and German — the
+  three CEN/CENELEC official languages (CEN-CENELEC Internal Regulations
+  Part 2 §8.1.1). The flavour ships en/fr/de dictionaries for the
+  document labels and the EN layer, and the trilingual cover
+  (`EUROPEAN STANDARD / NORME EUROPÉENNE / EUROPÄISCHE NORM` with the
+  three-language titles and the designation) in the HTML theme
+  (`themes/en/`) and the PDF XSL-FO overlay (`pdf/xsl/en.xsl`).
+* Front matter: the European foreword, the endorsement notice and the
+  European annex (Annex ZA / ZZ) are typed by `Metanorma::En::Cleanup`
+  and laid out in the EN preface order (`endorsement`,
+  `european-foreword`, `endorsement-notice`, `european-annex`, adopted
+  foreword, introduction).
 * `embed::document-….adoc[]` support: a pure EN document embeds the ISO/IEC
   body between its front matter and its annexes, and also compiles without
   an embed (an EN-only standard, e.g. EN 18223).
-
-See the repository issues for the open work:
-
-* metanorma/metanorma-en#1 — Support CEN/CENELEC documents
-* metanorma/metanorma-en#2 — Support European Foreword
-* metanorma/metanorma-en#3 — Support European Annex
-* metanorma/metanorma-en#4 — Implement the metanorma-en flavour on the new architecture
 
 == Usage
 
