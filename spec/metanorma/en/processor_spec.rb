@@ -39,6 +39,23 @@ RSpec.describe Metanorma::En::Processor do
     expect(id.text).to eq("EN 18220:2026")
   end
 
+  it "keeps the printed EN 60065:2014 designation of the implicit IEC adoption" do
+    attrs = en_minimal_attrs(
+      {
+        docnumber: "60065", revdate: "2014-12",
+        "copyright-year": "2014", "en-agency": "CENELEC",
+        "docidentifier-additional": "EN:EN {docnumber}:{copyright-year}",
+      },
+    )
+    xml = en_input_to_isodoc(processor, en_source(attrs))
+    doc = en_doc(xml)
+    id = doc.at("//bibdata/docidentifier[@primary = 'true']")
+    expect(id["type"]).to eq("CENELEC")
+    expect(id.text).to eq("EN 60065:2014")
+    expect(doc.at("//bibdata/docidentifier[@type = 'URN']").text)
+      .to eq("urn:cen:en:iec:60065:2014")
+  end
+
   it "generates the presentation XML through the EN converter" do
     input = en_source(en_minimal_attrs)
     xml = en_input_to_isodoc(processor, input)
