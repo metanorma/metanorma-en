@@ -43,7 +43,9 @@ module Metanorma
         end
 
         def en_id_out(xml, identifier, node)
-          add_noko_elem(xml, "docidentifier", Designation.display(identifier),
+          add_noko_elem(xml, "docidentifier",
+                        Designation.display(identifier,
+                                            Designation.designation_string(node)),
                         type: Designation.agency(node), primary: "true")
           add_noko_elem(xml, "docidentifier", identifier.to_urn, type: "URN")
         end

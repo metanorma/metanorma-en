@@ -116,9 +116,33 @@ module Metanorma
       end
 
       # The printed designation: the parsed identifier, with the
-      # CEN-CENELEC joint guide restored to its printed dash form.
-      def display(identifier)
+      # CEN-CENELEC joint guide restored to its printed dash form, and the
+      # bare EN form of an implicit IEC adoption ("EN 60065:2014") kept as
+      # printed instead of Pubid's normalised "EN IEC 60065:2014". The
+      # identifier and its URN stay the Pubid identifier: both forms name
+      # the same document (pubid#874).
+      def display(identifier, designation = nil)
+        printed = printed_designation(identifier, designation)
+        return printed if printed
+
         identifier.to_s.sub(/\ACEN\/CLC Guide\b/, "CEN-CENELEC Guide")
+      end
+
+      # The input form when Pubid's implicit IEC adoption rewrote it: the
+      # parsed identifier is the bare EN 60xxx -> EN IEC 60xxx adoption
+      # and the designation string is the same identifier without the IEC
+      # token.
+      def printed_designation(identifier, designation)
+        return nil if designation.nil? || designation.empty?
+        return nil unless identifier.is_a?(
+          Pubid::CenCenelec::Identifiers::AdoptedEuropeanNorm
+        )
+
+        normalized = identifier.to_s
+        return nil unless normalized.start_with?("EN IEC ")
+
+        text = designation.to_s.strip.gsub(/\s+/, " ")
+        text == normalized.sub(/\AEN IEC /, "EN ") ? text : nil
       end
 
       def undated(designation)
