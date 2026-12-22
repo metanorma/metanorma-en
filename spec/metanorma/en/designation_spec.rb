@@ -52,7 +52,7 @@ RSpec.describe Metanorma::En::Designation do
   it "keeps the printed bare EN designation of an implicit IEC adoption" do
     n = node("docidentifier" => "EN 60065:2014")
     d = described_class.resolve(n)
-    expect(d.to_s).to eq("EN IEC 60065:2014")
+    expect(d.to_s).to eq("EN 60065:2014")
     expect(d.to_urn).to eq("urn:cen:en:iec:60065:2014")
     expect(described_class.display(d, "EN 60065:2014"))
       .to eq("EN 60065:2014")
