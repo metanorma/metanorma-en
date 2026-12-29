@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "metanorma-iso"
+require "metanorma/iso/i18n"
 
 module Metanorma
   module En
@@ -9,7 +10,7 @@ module Metanorma
       # the shared engine loads. The three are the official languages of
       # CEN and CENELEC; the strings live in
       # +lib/metanorma/en/i18n/<lang>.yaml+ ({Metanorma::En::Strings}).
-      class I18n < IsoDoc::Iso::I18n
+      class I18n < Metanorma::Iso::I18n
         # Named en_load_file so that child flavours cannot inherit it and
         # override it (the ISO convention).
         def en_load_file(fname)

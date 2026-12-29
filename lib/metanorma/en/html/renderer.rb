@@ -23,7 +23,7 @@ module Metanorma
           return nil unless bibdata
 
           ([language] + TITLE_LANGUAGES).uniq.each do |lang|
-            text = cover_title(bibdata, lang)
+            text = display_title_in(bibdata, lang)
             return text if text.is_a?(String) && !text.empty?
           end
           super
@@ -59,9 +59,9 @@ module Metanorma
                           "agency_name" => agency_name(bibdata),
                           "cover" => bibdata,
                           "doctype" => extract_doctype(bibdata),
-                          "title_en" => cover_title(bibdata, "en"),
-                          "title_fr" => cover_title(bibdata, "fr"),
-                          "title_de" => cover_title(bibdata, "de"),
+                          "title_en" => display_title_in(bibdata, "en"),
+                          "title_fr" => display_title_in(bibdata, "fr"),
+                          "title_de" => display_title_in(bibdata, "de"),
                           "cover_version" => strings["cover_version"].to_s,
                           "cover_date" => cover_date(bibdata),
                           "ics" => ics_text(bibdata),
@@ -96,16 +96,7 @@ module Metanorma
         end
 
         def raw_doctype(bibdata)
-          ext = safe_attr(bibdata, :ext)
-          return nil unless ext
-
-          doctypes = Array(safe_attr(ext, :doctype_element))
-          return nil if doctypes.empty?
-
-          d = doctypes.find { |x| safe_attr(x, :language) == language } ||
-            doctypes.first
-          value = safe_attr(d, :value).to_s.strip
-          value.empty? ? nil : value
+          Metanorma::Iso::Document::Doctype.code(bibdata)
         end
 
         def lookup_en_doctype(raw)
@@ -117,9 +108,7 @@ module Metanorma
         # The primary EN designation: the CEN/CENELEC docidentifier.
         def en_designation(bibdata)
           chosen = primary_doc_identifier(bibdata)
-          chosen && (safe_attr(chosen, :value) ||
-                     safe_attr(chosen, :text) ||
-                     safe_attr(chosen, :id))
+          chosen && safe_attr(chosen, :content)
         end
 
         def en_agency(bibdata)
@@ -128,7 +117,7 @@ module Metanorma
         end
 
         def primary_doc_identifier(bibdata)
-          ids = Array(safe_attr(bibdata, :doc_identifier))
+          ids = Array(safe_attr(bibdata, :docidentifier))
           ids.find { |i| safe_attr(i, :primary).to_s == "true" } ||
             ids.find { |i| DESIGNATION_TYPES.include?(safe_attr(i, :type)) } ||
             ids.first
@@ -145,7 +134,8 @@ module Metanorma
           dates = Array(safe_attr(bibdata, :date))
           %w(confirmed updated published created).each do |type|
             d = dates.find { |x| safe_attr(x, :type) == type }
-            raw = d && (cover_date_text(safe_attr(d, :on)) ||
+            raw = d && (cover_date_text(safe_attr(d, :at)) ||
+              cover_date_text(safe_attr(d, :from)) ||
               cover_date_text(safe_attr(d, :text)))
             next if raw.nil? || raw.to_s.strip.empty?
 
@@ -167,12 +157,12 @@ module Metanorma
 
           stages = Array(safe_attr(safe_attr(bibdata, :status), :stage))
           code = stages.filter_map do |s|
-            Array(safe_attr(s, :value)).join.strip
+            cover_date_text(s).to_s.strip
           end.find { |v| /\A\d/.match?(v) }
           case code&.to_i
           when 40 then "prEN"
           when 50 then "FprEN"
-          else bibdata.cover_stage_abbreviation.to_s
+          else stage_abbreviation(bibdata).to_s
           end
         end
 
