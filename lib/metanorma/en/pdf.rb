@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "isodoc"
+require "metanorma/output"
 require "metanorma/output/xslfo"
 
 module Metanorma
@@ -20,7 +20,7 @@ module Metanorma
       def self.base_stylesheet
         spec = Gem.loaded_specs["metanorma-iso"] ||
           Gem::Specification.find_by_name("metanorma-iso")
-        File.join(spec.gem_dir, "lib", "isodoc", "iso",
+        File.join(spec.gem_dir, "lib", "metanorma", "iso", "xsl",
                   "iso.international-standard.xsl")
       end
 

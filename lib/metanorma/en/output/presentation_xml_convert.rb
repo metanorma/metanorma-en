@@ -7,7 +7,7 @@ module Metanorma
       # adopted text, with the EN localization (English, French, German)
       # and the EN preface laid out in printed order
       # ({Metanorma::En::PrefaceOrder}).
-      class PresentationXMLConvert < IsoDoc::Iso::PresentationXMLConvert
+      class PresentationXMLConvert < Metanorma::Iso::Presentation::XMLConvert
         # The preface of an EN document is laid out in printed order: the
         # European layer (endorsement, European foreword, endorsement
         # notice, European annex), the adopted text's foreword, the

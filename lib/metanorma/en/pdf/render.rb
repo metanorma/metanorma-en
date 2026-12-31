@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "metanorma/output"
 require "pathname"
 
 module Metanorma
@@ -10,9 +11,9 @@ module Metanorma
       # and the EN override stylesheet, plus the compile's fontist
       # manifest, asset path, cross-element alignment, and mn2pdf options.
       class Render
-        MN2PDF_OPTIONS = IsoDoc::XslfoPdfConvert::MN2PDF_OPTIONS
-        MN_OPTIONS_KEY = IsoDoc::XslfoPdfConvert::MN_OPTIONS_KEY
-        FONT_MANIFEST_KEY = IsoDoc::XslfoPdfConvert::MN2PDF_FONT_MANIFEST
+        MN2PDF_OPTIONS = Metanorma::Output::XslfoConvert::MN2PDF_OPTIONS
+        MN_OPTIONS_KEY = Metanorma::Output::XslfoConvert::MN_OPTIONS_KEY
+        FONT_MANIFEST_KEY = Metanorma::Output::XslfoConvert::MN2PDF_FONT_MANIFEST
         STYLESHEET_KEY = :pdfstylesheet
         OVERRIDE_OPTION = "--xsl-file-override"
         PATH_OPTIONS = [OVERRIDE_OPTION].freeze
