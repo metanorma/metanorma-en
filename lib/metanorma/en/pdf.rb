@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "isodoc"
+require "metanorma/output"
 require "metanorma/output/xslfo"
 
 module Metanorma
